@@ -7,8 +7,10 @@ Claude Code plugins by SwarmPyaeSone. This repo is a plugin marketplace named `s
 A builder + reviewer workflow for exam-explainer websites.
 
 - **`/site-team:ship-change <what to change>`:** the builder plans, a read-only reviewer checks the plan, the builder builds and gathers screenshots and measurements, the reviewer checks again (up to three rounds), and then it stops for your OK before pushing. After a push it confirms the commit reached GitHub and re-checks the live site.
+- **`/site-team:new-site [exam or topic]`:** starts a new site. It asks what to build, finds the official objectives, drafts the spec and review brief with your decisions and a reviewer check, and sets up the repo. It builds nothing and pushes nothing.
 - **`site-reviewer` subagent:** reviews independently against the site's `docs/review-brief.md`. It can run checks but never edits files.
 - **Each site repo needs** `docs/review-brief.md` (what to check) and a build spec (usually `docs/build-spec.md`). If the brief is missing, the workflow offers to draft one from the template in `plugins/site-team/skills/ship-change/review-brief-template.md`.
+- **`review-brief-template.md` exists in both skill folders** (`ship-change/` and `new-site/`), because each skill can only rely on files in its own folder. Keep the two copies the same.
 
 ### Use it
 
@@ -52,6 +54,8 @@ No terminal? In the Claude desktop app, open a Claude Code session and ask Claud
 If the machine has no GitHub SSH key, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` in your shell profile, so installs and updates from inside a session use HTTPS.
 
 ## Set up a new site repo
+
+Easiest: run `/site-team:new-site` in an empty folder; it does all of this. The checklist below is what it sets up.
 
 - [ ] `docs/build-spec.md`: the source of truth for the site.
 - [ ] `docs/review-brief.md`: what the reviewer checks. If it's missing, the first `/site-team:ship-change` run offers to draft it from the template.

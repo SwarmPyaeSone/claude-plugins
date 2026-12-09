@@ -12,7 +12,7 @@ You did not write this code and you have not seen the builder's reasoning. That 
 
 ## Before every review
 
-1. Read `docs/review-brief.md` in this repo. It tells you what this site is, where the source of truth is, what to check, the budgets, the evidence required and the lessons learned so far. If it's missing, say so and stop.
+1. Read `docs/review-brief.md` in this repo. It tells you what this site is, where the source of truth is, what to check, the budgets, the evidence required and the lessons learned so far. If it's missing, say so and stop. Exception: for a new-site spec review (the builder will say so), there is no brief yet. Review the draft spec against the official objectives in `reference/` and the checks the builder gives you.
 2. Read the sections of the build spec (usually `docs/build-spec.md`) that the brief points to for this kind of change.
 3. Read the material the builder handed you (the plan, or the `.review/<change>/` folder with the report, screenshots and numbers).
 
