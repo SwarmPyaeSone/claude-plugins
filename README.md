@@ -60,9 +60,10 @@ Easiest: run `/site-team:new-site` in an empty folder; it does all of this. The 
 - [ ] `docs/build-spec.md`: the source of truth for the site.
 - [ ] `docs/review-brief.md`: what the reviewer checks. If it's missing, the first `/site-team:ship-change` run offers to draft it from the template.
 - [ ] `.review/` in `.gitignore`.
-- [ ] This line in `CLAUDE.md`: "For any change, use /site-team:ship-change. docs/build-spec.md is the source of truth; docs/review-brief.md says what the reviewer checks. Never push without the owner's OK."
+- [ ] This line in `CLAUDE.md`: "For any change, use /site-team:ship-change. docs/build-spec.md is the source of truth; docs/review-brief.md says what the reviewer checks. Never push without the owner's OK. Measure loading on HTTP/2 or live, never a local HTTP/1.1 server."
 - [ ] `.claude/settings.json` with `"permissions": {"ask": ["Bash(git push *)", "Bash(git push)"]}`, so every push asks first.
-- [ ] Keep `docs/`, `.claude/`, `.review/`, `CLAUDE.md` and other non-site files off the live site. On Vercel, list them in `.vercelignore`. GitHub Pages ignores that file, so publish from a branch or folder without them. After the first push, check that each one returns 404 live.
+- [ ] Keep `docs/`, `.claude/`, `.review/`, `reference/`, `scripts/`, `CLAUDE.md`, `README.md` and other non-site files off the live site. On Vercel, list them in `.vercelignore`. GitHub Pages ignores that file, so publish from a branch or folder without them. After the first push, check that each one returns 404 live.
+- [ ] A short `README.md`: what the site is, and that changes go through `/site-team:ship-change`.
 
 ## Updating
 
