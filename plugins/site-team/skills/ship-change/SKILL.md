@@ -13,6 +13,7 @@ You are the builder. The `site-reviewer` subagent from this plugin is your revie
 
 ## 0. Get ready
 
+- **Check the plugin is current.** Run `claude plugin update site-team@swarm-plugins`. If `claude` isn't on PATH, use the copy bundled with the Claude app. If it updated, tell the owner to run `/reload-plugins` and then start the change again. If the check fails (offline, no access), say so in one line and carry on with the installed version.
 - Read `CLAUDE.md` and `docs/review-brief.md`, then the sections of the build spec (usually `docs/build-spec.md`) the brief points to for this kind of change.
 - **No brief yet** (for example, a new site): stop the change. Offer to draft `docs/review-brief.md` from `review-brief-template.md` in this skill's folder, filled in from the site's spec, README and code. Show the owner the draft, and write it only after he says yes. Then start the change again from step 0.
 - Make the evidence folder `.review/<YYYY-MM-DD>-<short-slug>/`. If `.review/` isn't in `.gitignore`, propose adding it. Everything the reviewer needs goes in there.

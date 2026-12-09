@@ -3,5 +3,6 @@
   "description": "A builder + reviewer workflow for exam-explainer websites: a read-only site-reviewer subagent and the /site-team:ship-change workflow skill.",
   "author": {
     "name": "SwarmPyaeSone"
-  }
+  },
+  "license": "MIT"
 }
