@@ -1,0 +1,14 @@
+{
+  "name": "swarm-plugins",
+  "description": "Claude Code plugins by SwarmPyaeSone",
+  "owner": {
+    "name": "SwarmPyaeSone"
+  },
+  "plugins": [
+    {
+      "name": "site-team",
+      "source": "./plugins/site-team",
+      "description": "A builder + reviewer workflow for exam-explainer websites: /site-team:ship-change plans, gets an independent review, builds, gathers evidence, gets reviewed again, and stops for the owner's OK before pushing."
+    }
+  ]
+}
