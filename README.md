@@ -10,6 +10,32 @@ A builder + reviewer workflow for exam-explainer websites.
 - **`site-reviewer` subagent:** reviews independently against the site's `docs/review-brief.md`. It can run checks but never edits files.
 - **Each site repo needs** `docs/review-brief.md` (what to check) and a build spec (usually `docs/build-spec.md`). If the brief is missing, the workflow offers to draft one from the template in `plugins/site-team/skills/ship-change/review-brief-template.md`.
 
+### Use it
+
+In a Claude Code session in the site's repo, describe the change:
+
+```
+/site-team:ship-change make the top bar fit on tablets
+```
+
+What happens, in order:
+
+1. **Plan:** the builder writes a short plan.
+2. **Reviewer:** the `site-reviewer` checks the plan against the site's brief.
+3. **Build:** the builder makes the change and commits locally. It never pushes on its own.
+4. **Evidence:** screenshots, measurements and the validator output go into `.review/<date>-<slug>/`, with a `report.md`.
+5. **Reviewer again:** the same reviewer checks the evidence (up to three rounds).
+6. **Report to you:** what changed, the reviewer's verdict, before and after numbers, and what wasn't checked.
+7. **Push only after your OK.**
+8. **Live check:** it confirms the push landed, then re-checks the live site, and the reviewer looks once more.
+
+It stops and asks you about:
+- design or taste choices
+- anything on the brief's always-ask list
+- disagreements with the reviewer it can't settle
+- anything irreversible
+- every push
+
 ## Install on any machine
 
 In a terminal:
@@ -24,6 +50,15 @@ Then, in a Claude Code session, run `/plugin`, open **Marketplaces**, select `sw
 No terminal? In the Claude desktop app, open a Claude Code session and ask Claude to install site-team from SwarmPyaeSone/claude-plugins. It can use the copy of Claude Code built into the app.
 
 If the machine has no GitHub SSH key, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` in your shell profile, so installs and updates from inside a session use HTTPS.
+
+## Set up a new site repo
+
+- [ ] `docs/build-spec.md`: the source of truth for the site.
+- [ ] `docs/review-brief.md`: what the reviewer checks. If it's missing, the first `/site-team:ship-change` run offers to draft it from the template.
+- [ ] `.review/` in `.gitignore`.
+- [ ] This line in `CLAUDE.md`: "For any change, use /site-team:ship-change. docs/build-spec.md is the source of truth; docs/review-brief.md says what the reviewer checks. Never push without the owner's OK."
+- [ ] `.claude/settings.json` with `"permissions": {"ask": ["Bash(git push *)", "Bash(git push)"]}`, so every push asks first.
+- [ ] Keep `docs/`, `.claude/`, `.review/`, `CLAUDE.md` and other non-site files off the live site. On Vercel, list them in `.vercelignore`. GitHub Pages ignores that file, so publish from a branch or folder without them. After the first push, check that each one returns 404 live.
 
 ## Updating
 
