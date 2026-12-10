@@ -40,10 +40,10 @@ The builder and reviewer never decide these alone:
 <Grouped into units. Each lesson: number, title (our words), type, objective numbers, badge if versions are blended. Foundation lessons are marked "foundation". Every objective appears at least once.>
 
 ## Design decisions
-<Inherited from the reused engine, or new. List layout, look, themes, motion, controls, accessibility. Mark new choices "open: owner to decide".>
+Standard explorer template (commit `<template commit hash>`), unchanged. Any later design change is an owner decision and goes through `/site-team:ship-change`.
 
 ## Build
-- Repo: <name, private/public>. Hosting: <e.g. Vercel Hobby, non-commercial>.
+- Repo: <name>, private, created from `SwarmPyaeSone/explorer-template`. Hosting: Vercel <Hobby (non-commercial) or Pro>, linked to the repo; every push to `main` deploys.
 - Stack: <e.g. plain HTML/CSS/JS modules, no build step>.
 - Workflow: changes go through `/site-team:ship-change`; nothing is pushed without the owner's OK.
 - Performance: <budgets, how measured; "to set after the first live measurement" until then>.

@@ -7,7 +7,7 @@ Claude Code plugins by SwarmPyaeSone. This repo is a plugin marketplace named `s
 A builder + reviewer workflow for exam-explainer websites.
 
 - **`/site-team:ship-change <what to change>`:** the builder plans, a read-only reviewer checks the plan, the builder builds and gathers screenshots and measurements, the reviewer checks again (up to three rounds), and then it stops for your OK before pushing. After a push it confirms the commit reached GitHub and re-checks the live site.
-- **`/site-team:new-site [exam or topic]`:** starts a new site. It asks what to build, finds the official objectives, drafts the spec and review brief with your decisions and a reviewer check, and sets up the repo. It builds nothing and pushes nothing.
+- **`/site-team:new-site [exam or topic]`:** starts a new site from the private template `SwarmPyaeSone/explorer-template`, so every site has the same design. It asks at most three questions (the exam, who it's for, the name), creates the private repo from the template, finds the official objectives, drafts the spec and review brief with your decisions and a reviewer check, and walks you through linking the repo to Vercel. It builds no lessons, and pushes only after your OK.
 - **`site-reviewer` subagent:** reviews independently against the site's `docs/review-brief.md`. It can run checks but never edits files.
 - **Each site repo needs** `docs/review-brief.md` (what to check) and a build spec (usually `docs/build-spec.md`). If the brief is missing, the workflow offers to draft one from the template in `plugins/site-team/skills/ship-change/review-brief-template.md`.
 - **`review-brief-template.md` exists in both skill folders** (`ship-change/` and `new-site/`), because each skill can only rely on files in its own folder. Keep the two copies the same.
@@ -55,7 +55,13 @@ If the machine has no GitHub SSH key, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` in
 
 ## Set up a new site repo
 
-Easiest: run `/site-team:new-site` in an empty folder; it does all of this. The checklist below is what it sets up.
+Run `/site-team:new-site` in an empty folder; it does all of this. That folder becomes the site's repo itself, with no subfolder: the skill creates the private repo on GitHub, then clones it into the folder. New sites start from the private template `SwarmPyaeSone/explorer-template`, which already holds the engine, the design and most of the checklist below.
+
+Before the first run on a Mac:
+- `gh` (the GitHub CLI) must be installed and signed in, with an account that can see the private template: run `gh auth login`. Without that, `/site-team:new-site` stops; it never falls back to a new design.
+- A Vercel account linked to GitHub. `/site-team:new-site` walks you through importing the repo into Vercel near the end, and records the live URL in the spec and brief. Until a site has a live URL, `/site-team:ship-change` won't ask to push.
+
+The checklist, for reference:
 
 - [ ] `docs/build-spec.md`: the source of truth for the site.
 - [ ] `docs/review-brief.md`: what the reviewer checks. If it's missing, the first `/site-team:ship-change` run offers to draft it from the template.
@@ -64,6 +70,7 @@ Easiest: run `/site-team:new-site` in an empty folder; it does all of this. The 
 - [ ] `.claude/settings.json` with `"permissions": {"ask": ["Bash(git push *)", "Bash(git push)"]}`, so every push asks first.
 - [ ] Keep `docs/`, `.claude/`, `.review/`, `reference/`, `scripts/`, `CLAUDE.md`, `README.md` and other non-site files off the live site. On Vercel, list them in `.vercelignore`. GitHub Pages ignores that file, so publish from a branch or folder without them. After the first push, check that each one returns 404 live.
 - [ ] A short `README.md`: what the site is, and that changes go through `/site-team:ship-change`.
+- [ ] The repo linked to Vercel (framework Other, no build command, output the repo root), and the live URL in the spec and brief.
 
 ## Updating
 

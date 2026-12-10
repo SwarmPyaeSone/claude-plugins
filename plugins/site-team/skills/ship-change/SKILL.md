@@ -90,6 +90,13 @@ Send one short report:
 - **Not checked:** anything you or the reviewer couldn't verify.
 - **The question:** "Push these commits to main (deploys to the live site)?"
 
+**Before asking to push, check hosting.** If the spec's "Live site" line has no URL, hosting isn't connected yet, so a push would deploy nowhere. Don't ask to push. Say so, and give the owner the Vercel steps:
+1. In Vercel: **Add New → Project**, then **Import** the site's repo (if it isn't listed, use **Adjust GitHub App Permissions** to give Vercel access to it).
+2. **Framework Preset:** Other. **Build Command:** none (turn the override on and leave it empty). **Output Directory:** the repo root (`.`).
+3. **Deploy**, and send the live URL.
+
+When the URL comes back, check the home page returns 200 and every path in `.vercelignore` returns 404, record the URL in the spec and the brief, commit, and then ask the push question.
+
 ## 7. After the owner says push
 
 1. Push. Then run `git fetch` and confirm that `origin/main` equals your local HEAD. If it doesn't, say so. Never report a push that didn't land.
